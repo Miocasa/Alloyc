@@ -4,8 +4,8 @@ Alloyc - compiler for Alloy lang(my student project creating my own language hav
 modern languages like Kotlin and Rust).
 Now it's translate to C, planing to write compiler after language finish translator
 
-Current status: ⚠️ Under development ⚠️
-Project: covered by "MIT non AI license", using AI restricted
+Current status: ⚠️ Under development ⚠️   
+Project covered by "MIT non AI license", using AI restricted
 
 ## Compiling steps
 
