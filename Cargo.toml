@@ -1,0 +1,10 @@
+[package]
+name = "alloyc"
+version = "0.1.0"
+edition = "2024"
+description = "Alloy lang compiler, my student project"
+
+
+[dependencies]
+clap = { version = "4.6.10", features = ["default", "derive"] }
+inkwell = { version = "0.11.0", features = ["llvm23-1"] }

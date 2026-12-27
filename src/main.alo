@@ -1,0 +1,15 @@
+import stdio;
+
+enum Option<T> {
+    None,
+    Some(T),
+}
+enum Result<T, E> {
+    Ok(T),
+    Err(E),
+}
+
+fn main() -> i32 {
+    let a = 1; // i32
+    stdio::printf(a);
+}
