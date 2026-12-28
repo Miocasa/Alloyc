@@ -6,5 +6,6 @@ description = "Alloy lang compiler, my student project"
 
 
 [dependencies]
+logos = { version = "0.16.2", features = ["default", "logos-derive", "export_derive", "debug"] }
 clap = { version = "4.6.10", features = ["default", "derive"] }
-inkwell = { version = "0.11.0", features = ["llvm23-1"] }
+#inkwell = { version = "0.11.0", features = ["llvm23-1"] }
