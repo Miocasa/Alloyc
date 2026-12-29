@@ -1,6 +1,7 @@
 mod app;
 mod args;
-mod lexer;
+mod lexical_analyzer;
+mod syntax_analyzer;
 
 use app::App;
 use std::error::Error;
