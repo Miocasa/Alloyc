@@ -1,31 +1,35 @@
-import stdio;
-
-enum Option<T> {
-    None,
-    Some(T),
-}
-enum Result<T, E> {
-    Ok(T),
-    Err(E),
-}
-
 fn main() -> i32 {
-    let a = 1; // i32
-    let b = 255u8;
-    let a:u8 = 1; // Definition
-    if a != b && a >= b && a <= b  {
-    }
+    let e = 1; // i32
+    let f = 255u8;
 
-    a = b;
-    a >> 1;
-    a << 1;
-    a |= 2;
-    a &= 2;
-
-    match a { _ => println!("lol"), }
-    if a > b {}
-    for i in 1..10 {}
-    while i < 10 { i += 2; }
-
-    stdio::printf(a);
+    let a: f64 = 0;
+    let b = 542f32
+    let c: i64 = 0;
+    let d = 542u32
 }
+
+// if a != b && a >= b && a <= b  {
+// }
+//
+// a = b;
+// a >> 1;
+// a << 1;
+// a |= 2;
+// a &= 2;
+//
+// match a { _ => println!("lol"), }
+// if a > b {}
+// for i in 1..10 {}
+// while i < 10 { i += 2; }
+//
+// stdio::printf(a);
+// import stdio;
+//
+// enum Option<T> {
+//     None,
+//     Some(T),
+// }
+// enum Result<T, E> {
+//     Ok(T),
+//     Err(E),
+// }
