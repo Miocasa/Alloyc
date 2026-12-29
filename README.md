@@ -22,7 +22,7 @@ Project covered by "MIT non AI license", using AI restricted
 
 - [ ] explain the syntax in main.alo
 
-- [ ] Lexical analyzer
+- [x] Lexical analyzer
 - [ ] Syntax analyzer
 - [ ] Semantic analyzer
 
