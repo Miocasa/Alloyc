@@ -1,3 +1,4 @@
+use crate::lexical_analyzer::{FloatLiteral, IntLiteral, parse_float, parse_int};
 use logos::Logos;
 use std::num::{ParseFloatError, ParseIntError};
 
@@ -11,6 +12,7 @@ pub enum LexingError {
     #[default]
     Other,
 }
+
 impl From<ParseIntError> for LexingError {
     fn from(_: ParseIntError) -> Self {
         LexingError::ParseIntError
@@ -34,8 +36,11 @@ pub enum Lexer {
     #[regex(r"[ \n\t\f]+", logos::skip)]
     Ignored,
 
+    // basic functional
     #[token("import")]
     Import,
+    #[token("let")] // key word to declare variable
+    Let,
     #[token("enum")]
     Enum,
     #[token("fn")]
@@ -48,6 +53,18 @@ pub enum Lexer {
     For,
     #[token("while")]
     While,
+    #[token("return")]
+    Return,
+
+    // OOP
+    #[token("impl")]
+    Impl,
+    #[token("trait")] // rust like trait syntax
+    Trait,
+
+    // public modifier
+    #[token("pub")]
+    Pub,
 
     // symbols
     #[token(".")]
@@ -73,17 +90,53 @@ pub enum Lexer {
     #[regex(r#""[^"]*""#, |lex| lex.slice().to_string())]
     String(String),
 
-    #[regex(r"[0-9]+(u8|u16|u32|u64|i8|i16|i32|i64)?", |lex| lex.slice().to_string())]
-    IntegerLiteral(String),
+    #[regex(r"-?[0-9]+(u8|u16|u32|u64|i8|i16|i32|i64)?", |lex| parse_int(lex.slice()))]
+    Integer(IntLiteral),
 
-    #[regex("-?[0-9]+\\.[0-9]?+(u8|u16|u32|u64|i8|i16|i32|i64)?", |lex| lex.slice().parse())]
-    FloatLiterals(String),
+    #[regex(r"[0-9]+\.[0-9]+(f32|f64)?|[0-9]+(f32|f64)", |lex| parse_float(lex.slice()))]
+    Float(FloatLiteral),
 
     // variable modifiers
     #[token("const")]
     Const,
     #[token("static")]
     Static,
+    #[token("unsigned")]
+    Unsigned,
+    #[token("constexpr")]
+    Constexpr,
+
+    // basic types, numbers will be imported from "stdint.h"
+    #[token("i8")]
+    I8,
+    #[token("i16")]
+    I16,
+    #[token("i32")]
+    I32,
+    #[token("i64")]
+    I64,
+
+    #[token("u8")]
+    U8,
+    #[token("u16")]
+    U16,
+    #[token("u32")]
+    U32,
+    #[token("u64")]
+    U64,
+
+    #[token("f32")]
+    F32, // float
+    #[token("f64")]
+    F64, // double
+
+    #[token("char")]
+    Char,
+    #[token("str")]
+    Str,
+
+    #[token("bool")]
+    Bool,
 
     // values
     #[token("true")]
@@ -93,15 +146,6 @@ pub enum Lexer {
     #[token("null")]
     Null,
 
-    /// any key word that was not defined and etc
-    /// # Examples
-    /// ```
-    /// text.as_bytes.to_string();
-    /// ```
-    /// Will be parsed like this:
-    /// ```
-    /// tokens = [ Word("test"), Dot, Word("as_bytes"), LParen, RParen, Semicolon ];
-    /// ```
     #[regex("[a-zA-Z_][a-zA-Z0-9_]*", |lex| lex.slice().parse())]
     Word(String),
 
@@ -127,9 +171,9 @@ pub enum Lexer {
     #[token("!=")]
     NotEqual,
     #[token("|")]
-    Or,
+    Pipe,
     #[token("&")]
-    And,
+    Ampersand,
 
     #[token("!")]
     Bang,
@@ -145,9 +189,9 @@ pub enum Lexer {
     #[token("==")]
     DoubleEqual,
     #[token("||")]
-    DoubleOr,
+    DoublePipe,
     #[token("&&")]
-    DoubleAnd,
+    DoubleAmpersand,
 
     #[token("<<")]
     DoubleLess,
