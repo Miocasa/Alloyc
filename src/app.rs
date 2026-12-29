@@ -1,6 +1,8 @@
 use crate::args::Cli;
-use crate::lexer::{Lexer, LexingError};
+use crate::lexical_analyzer::{Lexer, LexingError};
+use crate::syntax_analyzer::LexicalParser;
 use clap::Parser;
+use clap::builder::TypedValueParser;
 use logos::{Logos, Span};
 use std::error::Error;
 use std::fs;
@@ -37,37 +39,25 @@ impl App {
 
         // Lexer, split string to keys
         let tokens: Vec<_> = Lexer::lexer(&self.file_contents).spanned().collect();
+        // todo: collect all unparsed tokens and print detailed error
 
         #[cfg(debug_assertions)]
         self.print_tokens(&tokens);
 
+        let parser = LexicalParser::new(&tokens);
+        let ast = parser.parse();
+
         Ok(())
     }
+
     #[cfg(debug_assertions)]
     fn print_tokens(&self, tokens: &Vec<(Result<Lexer, LexingError>, Span)>) {
         println!("Tokens:");
         for (token, span) in tokens.iter() {
             match token {
                 Ok(tok) => println!("{:?} {:?}", tok, &self.file_contents[span.clone()]),
-                /*Ok(tok) => {
-                    let t = &self.file_contents[span.clone()];
-                    print!("{} ", t);
-                    if t == ";" {
-                        println!()
-                    }
-                }*/
-                Err(e) => println!(
-                    "Error {:?} on {:?}",
-                    e,
-                    span,
-                    // &self.file_contents[span.start..span.end]
-                ),
+                Err(e) => println!("Error {:?} on {:?}", e, span,),
             }
-
-            // println!(
-            //     "\"{}\",",
-            //     &self.file_contents[token.pos..token.pos + token.len]
-            // );
         }
     }
 }
