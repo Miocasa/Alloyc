@@ -1,2 +1,6 @@
+mod ast;
 mod parser;
-pub use parser::LexicalParser;
+
+pub use ast::Program;
+use ast::*;
+pub use parser::*;
