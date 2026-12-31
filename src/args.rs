@@ -10,7 +10,7 @@ pub struct Cli {
 
     /// source files
     #[cfg(debug_assertions)]
-    #[arg(default_value = "src/main.alo")]
+    #[arg(default_value = "src/main.aly")]
     pub input: String,
 
     /// include comments from .aly source files to translated C files

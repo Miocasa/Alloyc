@@ -1,11 +1,11 @@
+fn foo() -> i32 {
+    let a = "static";
+    return 0;
+}
 fn main() -> i32 {
     let e = 1; // i32
-    let f = 255u8;
-
-    let a: f64 = 0;
-    let b = 542f32
-    let c: i64 = 0;
-    let d = 542u32
+    let f = 255f32; // f32
+    return 0;
 }
 
 // if a != b && a >= b && a <= b  {
