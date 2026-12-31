@@ -1,6 +1,7 @@
 use crate::lexical_analyzer::LexingError;
+use serde::{Deserialize, Serialize};
 
-#[derive(Debug, PartialEq, Clone, Copy)]
+#[derive(Debug, PartialEq, Clone, Copy, Serialize, Deserialize)]
 pub enum IntType {
     None,
     I8,
@@ -13,7 +14,7 @@ pub enum IntType {
     U64,
 }
 
-#[derive(Debug, PartialEq, Clone)]
+#[derive(Debug, PartialEq, Clone, Serialize, Deserialize)]
 pub struct IntLiteral {
     pub value: String,
     pub ty: Option<IntType>,
@@ -43,13 +44,13 @@ pub fn parse_int(s: &str) -> Result<IntLiteral, LexingError> {
     })
 }
 
-#[derive(Debug, PartialEq, Clone, Copy)]
+#[derive(Debug, PartialEq, Clone, Copy, Serialize, Deserialize)]
 pub enum FloatType {
     None,
     F32,
     F64,
 }
-#[derive(Debug, PartialEq, Clone)]
+#[derive(Debug, PartialEq, Clone, Serialize, Deserialize)]
 pub struct FloatLiteral {
     pub value: f64,
     pub ty: Option<FloatType>,
