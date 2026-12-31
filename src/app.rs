@@ -1,25 +1,13 @@
 use crate::args::Cli;
-use crate::lexical_analyzer::{Lexer, LexingError};
-use crate::syntax_analyzer::LexicalParser;
-use clap::Parser;
-use clap::builder::TypedValueParser;
+use crate::lexical_analyzer::Lexer;
+use crate::syntax_analyzer::{LexicalParser, Program};
+use clap::Parser as ClapParser;
 use logos::{Logos, Span};
 use std::error::Error;
 use std::fs;
 
-pub enum Token {
-    Variable,
-}
 pub struct App {
     file_contents: String,
-}
-enum TokenType {
-    Key,
-    Operator,
-    Semicolon,
-    Scope,
-    ArrowScope,
-    RectangleScope,
 }
 
 impl App {
@@ -38,26 +26,37 @@ impl App {
         println!("{}", self.file_contents);
 
         // Lexer, split string to keys
-        let tokens: Vec<_> = Lexer::lexer(&self.file_contents).spanned().collect();
-        // todo: collect all unparsed tokens and print detailed error
+        let mut tokens = Vec::new();
 
-        #[cfg(debug_assertions)]
-        self.print_tokens(&tokens);
+        for (tok, span) in Lexer::lexer(&self.file_contents).spanned() {
+            match tok {
+                Ok(Lexer::InlineComment(_)) => {
+                    if args.include_comments {
+                        tokens.push((tok.unwrap(), span))
+                    }
+                }
+                Ok(t) => tokens.push((t, span)),
+                Err(e) => return Err(format!("lexing error {e:?} at {span:?}").into()),
+            }
+        }
 
-        let parser = LexicalParser::new(&tokens);
-        let ast = parser.parse();
+        if args.debug_print_tokens {
+            self.print_tokens(&tokens);
+        }
 
+        let ast: Program = LexicalParser::new(&tokens, self.file_contents.len())
+            .parse_program()
+            .map_err(|e| format!("parse error: {e:?}"))?;
+
+        println!("{:?}", ast);
         Ok(())
     }
 
-    #[cfg(debug_assertions)]
-    fn print_tokens(&self, tokens: &Vec<(Result<Lexer, LexingError>, Span)>) {
-        println!("Tokens:");
-        for (token, span) in tokens.iter() {
-            match token {
-                Ok(tok) => println!("{:?} {:?}", tok, &self.file_contents[span.clone()]),
-                Err(e) => println!("Error {:?} on {:?}", e, span,),
-            }
+    fn print_tokens(&self, tokens: &Vec<(Lexer, Span)>) {
+        println!("found tokens: {{");
+        for (tok, span) in tokens.iter() {
+            println!("\t {:?} {:?}", tok, &self.file_contents[span.clone()])
         }
+        println!("}}");
     }
 }
