@@ -1,5 +1,6 @@
 use crate::lexical_analyzer::{FloatLiteral, IntLiteral, parse_float, parse_int};
 use logos::Logos;
+use serde::{Deserialize, Serialize};
 use std::num::{ParseFloatError, ParseIntError};
 
 #[derive(Debug, PartialEq, Clone, Default)]
@@ -30,7 +31,7 @@ impl From<!> for LexingError {
     }
 }
 
-#[derive(Logos, Debug, PartialEq)]
+#[derive(Logos, Debug, PartialEq, Clone, Serialize, Deserialize)]
 #[logos(error = LexingError)]
 pub enum Lexer {
     #[regex(r"[ \n\t\f]+", logos::skip)]
@@ -49,12 +50,20 @@ pub enum Lexer {
     Match,
     #[token("if")]
     If,
-    #[token("for")]
-    For,
-    #[token("while")]
-    While,
+    #[token("else")]
+    Else,
     #[token("return")]
     Return,
+
+    // cycles
+    #[token("for")]
+    For,
+    #[token("in")]
+    In,
+    #[token("..")]
+    DotDot,
+    #[token("while")]
+    While,
 
     // OOP
     #[token("impl")]
@@ -90,7 +99,7 @@ pub enum Lexer {
     #[regex(r#""[^"]*""#, |lex| lex.slice().to_string())]
     String(String),
 
-    #[regex(r"-?[0-9]+(u8|u16|u32|u64|i8|i16|i32|i64)?", |lex| parse_int(lex.slice()))]
+    #[regex(r"[0-9]+(u8|u16|u32|u64|i8|i16|i32|i64)?", |lex| parse_int(lex.slice()))]
     Integer(IntLiteral),
 
     #[regex(r"[0-9]+\.[0-9]+(f32|f64)?|[0-9]+(f32|f64)", |lex| parse_float(lex.slice()))]
