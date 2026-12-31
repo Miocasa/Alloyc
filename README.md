@@ -26,6 +26,12 @@ Project covered by "MIT non AI license", using AI restricted
 - [ ] Syntax analyzer
 - [ ] Semantic analyzer
 
+## References
+
+The compiler is very similar to [rustc](https://doc.rust-lang.org/beta/nightly-rustc/), especially its AST parser, as it
+is being developed with rustc as a reference.
+
+
 [//]: # (## Syntax description)
 
 [//]: # (Rust/konlin like modern languages keywords and structures but with c memory control &#40;for safety little borrow)
